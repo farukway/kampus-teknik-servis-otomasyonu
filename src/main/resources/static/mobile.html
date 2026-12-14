@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2563EB">
+    <title>Kampüs Teknik Servis</title>
+    <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+<div class="app">
+    <header class="appbar">
+        <div class="brand">
+            <span class="brand-mark">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+            </span>
+            <div>
+                <h1>Teknik Servis</h1>
+                <p>Kampüs arıza bildirimi</p>
+            </div>
+        </div>
+        <span id="liveBadge" class="live-badge off"><i></i><span>Bağlanıyor</span></span>
+    </header>
+
+    <form class="lookup" id="lookupForm" autocomplete="off">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="lookupInput" type="text" placeholder="Takip kodu ile sorgula (ARZ-1234)">
+        <button type="submit">Sorgula</button>
+    </form>
+
+    <!-- ============ FORM ============ -->
+    <main id="formView" class="view">
+        <form id="ticketForm" novalidate>
+            <section class="card">
+                <div class="step-title"><span class="num">1</span><h2>Cihaz Seç <small>(opsiyonel)</small></h2></div>
+                <div id="assetPicker" class="asset-picker"></div>
+
+                <div id="assetCard" class="id-card hidden">
+                    <div class="id-top">
+                        <span class="id-code" id="acCode">-</span>
+                        <span class="badge" id="acWarranty">-</span>
+                    </div>
+                    <div class="id-name" id="acName">-</div>
+                    <div class="id-specs" id="acSpecs">-</div>
+                    <div class="id-meta">
+                        <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><b id="acLocation">-</b></span>
+                        <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Geçmiş arıza: <b id="acFaults">0</b></span>
+                    </div>
+                    <div id="acChronic" class="chronic-band hidden">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                        <span>KRONİK ARIZA UYARISI — Öncelik Otomatik Artırılacak</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="step-title"><span class="num">2</span><h2>Arıza Türü</h2></div>
+                <div class="type-grid" id="typeGrid">
+                    <button type="button" class="type-card" data-type="HARDWARE">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                        <b>Donanım Arızası</b><small>SLA 120 dk</small>
+                    </button>
+                    <button type="button" class="type-card active" data-type="SOFTWARE">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>
+                        <b>Yazılım Desteği</b><small>SLA 60 dk</small>
+                    </button>
+                    <button type="button" class="type-card urgent" data-type="URGENT_FACILITY">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg>
+                        <b>Acil Tesis / Sınıf</b><small>SLA 30 dk</small>
+                    </button>
+                </div>
+
+                <div id="extraSoftware" class="extra">
+                    <label class="field"><span>İşletim Sistemi</span>
+                        <select id="os">
+                            <option>Windows 11</option><option>Windows 10</option><option>macOS</option><option>Ubuntu / Linux</option><option>Diğer</option>
+                        </select>
+                    </label>
+                    <label class="switch"><input type="checkbox" id="remoteAccess" checked><i></i><span>Uzaktan erişime izin veriyorum <em>(öncelik hızlanır)</em></span></label>
+                </div>
+                <div id="extraHardware" class="extra hidden">
+                    <label class="field"><span>Tahmini parça maliyeti (TL)</span>
+                        <input type="number" id="partCostInput" min="0" step="50" value="500" inputmode="numeric">
+                    </label>
+                    <label class="switch"><input type="checkbox" id="warrantyInput"><i></i><span>Cihaz garanti kapsamında</span></label>
+                </div>
+                <div id="extraUrgent" class="extra urgent-extra hidden">
+                    <div class="row2">
+                        <label class="field"><span>Bina bloğu</span><input type="text" id="blockInput" value="Mühendislik B Blok"></label>
+                        <label class="field"><span>Hedef süre</span>
+                            <select id="slaInput"><option value="15">15 dk</option><option value="30" selected>30 dk</option><option value="60">60 dk</option></select>
+                        </label>
+                    </div>
+                    <p class="hint">Acil talepler otomatik olarak SeniorTech'e yönlendirilir.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="step-title"><span class="num">3</span><h2>Detaylar</h2></div>
+                <label class="field"><span>Ad Soyad</span><input type="text" id="nameInput" placeholder="Örn: Ayşe Demir" autocomplete="name"></label>
+                <label class="field"><span>Konum / Cihaz</span><input type="text" id="locationInput" placeholder="Örn: Mühendislik B-204 Projeksiyon"></label>
+
+                <div class="field">
+                    <span>Sorun nedir? <small>Hızlı seç</small></span>
+                    <div class="chips" id="quickChips">
+                        <button type="button" class="chip" data-text="Görüntü gelmiyor">Görüntü Gelmiyor</button>
+                        <button type="button" class="chip" data-text="Cihaz açılmıyor">Cihaz Açılmıyor</button>
+                        <button type="button" class="chip" data-text="İnternet / Wi-Fi yok">İnternet / Wi-Fi Yok</button>
+                        <button type="button" class="chip" data-text="Aşırı ısınma / ses">Aşırı Isınma / Ses</button>
+                    </div>
+                    <textarea id="descInput" rows="3" placeholder="Sorunu kısaca açıklayın..."></textarea>
+                </div>
+
+                <div class="field">
+                    <div class="slider-head"><span>Zorluk / Aciliyet</span><b id="diffLabel" class="diff-pill d-easy">4 · Orta</b></div>
+                    <input type="range" id="diffInput" min="1" max="10" value="4">
+                    <div class="slider-scale"><span>Basit</span><span>Orta</span><span>Uzman</span><span>Kritik</span></div>
+                </div>
+            </section>
+
+            <button type="submit" id="submitBtn" class="btn-primary">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+                Arıza Talebini Gönder
+            </button>
+        </form>
+    </main>
+
+    <!-- ============ TAKİP ============ -->
+    <main id="trackView" class="view hidden">
+        <section class="card">
+            <div class="track-head">
+                <div class="track-badges">
+                    <span class="code" id="tCode">ARZ-0000</span>
+                    <span class="tag tag-red hidden" id="tUrgent">ACİL / SLA</span>
+                    <span class="tag tag-red hidden" id="tChronic">KRONİK +20</span>
+                </div>
+                <button type="button" id="newBtn" class="btn-ghost">+ Yeni</button>
+            </div>
+            <h2 class="track-title" id="tTitle">-</h2>
+            <p class="track-desc" id="tDesc">-</p>
+            <div class="meta">
+                <span class="meta-chip" id="tClass">-</span>
+                <span class="meta-chip" id="tPrio">Öncelik -</span>
+                <span class="meta-chip" id="tDiff">Zorluk -</span>
+                <span class="meta-chip hidden" id="tAsset">-</span>
+            </div>
+            <div class="detail-box" id="tDetails">-</div>
+            <div id="tPart" class="part-box hidden"></div>
+
+            <ol class="stepper" id="stepper">
+                <li data-step="1"><span class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><em>1</em></span><b>Talep Alındı</b></li>
+                <li data-step="2"><span class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><em>2</em></span><b>Teknisyen Atandı</b></li>
+                <li data-step="3"><span class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><em>3</em></span><b>Onarılıyor</b></li>
+                <li data-step="4"><span class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><em>4</em></span><b>Tamamlandı</b></li>
+            </ol>
+
+            <div class="tech">
+                <span class="avatar" id="tAvatar">?</span>
+                <div>
+                    <small>Atanan teknisyen</small>
+                    <b id="tTechName">Atanıyor...</b>
+                    <span id="tTechSpec">-</span>
+                </div>
+                <span class="rank" id="tTechRank">-</span>
+            </div>
+        </section>
+
+        <section id="rateCard" class="card rate-card hidden">
+            <h3>Hizmeti Değerlendir</h3>
+            <p>Onarım tamamlandı. Deneyiminizi puanlayın.</p>
+            <div id="rateForm">
+                <div class="stars" id="stars" role="radiogroup" aria-label="Yıldız puanı"></div>
+                <div class="chips center" id="rateChips">
+                    <button type="button" class="chip" data-text="Çok hızlı çözüldü">Çok Hızlı Çözüldü</button>
+                    <button type="button" class="chip" data-text="İlgili teknisyen">İlgili Teknisyen</button>
+                    <button type="button" class="chip" data-text="Sorunsuz">Sorunsuz</button>
+                </div>
+                <textarea id="rateComment" rows="2" placeholder="Kısa yorumunuz (opsiyonel)"></textarea>
+                <button type="button" id="rateBtn" class="btn-primary amber">Değerlendirmeyi Gönder</button>
+            </div>
+            <div id="rateDone" class="rate-done hidden"></div>
+        </section>
+
+        <section class="card">
+            <div class="feed-head"><h3>Canlı Bildirim Akışı</h3><span class="pulse-dot"></span></div>
+            <ul id="feed" class="feed"></ul>
+        </section>
+    </main>
+
+    <footer class="foot"><a href="/dashboard">Teknik ekip panosuna geç →</a></footer>
+</div>
+<script src="/js/mobile.js"></script>
+</body>
+</html>
+

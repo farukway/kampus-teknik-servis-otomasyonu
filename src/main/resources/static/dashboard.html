@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknik Ekip Kontrol Merkezi</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+        <div><h1>Teknik Ekip Kontrol Merkezi</h1><p>Kampüs arıza takip operasyonu</p></div>
+    </div>
+    <div class="connect">
+        <span class="connect-label">Telefon bağlantı adresi</span>
+        <a id="mobileUrl" class="connect-url" href="/" target="_blank" rel="noopener">yükleniyor…</a>
+        <button id="copyBtn" class="btn btn-light" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Kopyala
+        </button>
+        <button id="qrBtn" class="btn btn-dark" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3m4 0v4h-4m-3 0v-3"/></svg>QR Kod
+        </button>
+        <span id="sseBadge" class="live off"><i></i><span>Bağlanıyor</span></span>
+    </div>
+</header>
+
+<main class="shell">
+    <section class="kpis">
+        <article class="kpi"><div class="kpi-ico blue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><span>Açık Talepler</span><b id="kOpen">0</b></div></article>
+        <article class="kpi"><div class="kpi-ico red"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><div><span>Acil / SLA Riskli</span><b id="kUrgent">0</b></div></article>
+        <article class="kpi"><div class="kpi-ico amber"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></div><div><span>Teknisyen Ort. Puanı</span><b id="kRating">–</b></div></article>
+        <article class="kpi"><div class="kpi-ico orange"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><div><span>Kritik Depo Stoğu</span><b id="kStock">0</b></div></article>
+    </section>
+
+    <div class="layout">
+        <section class="col-main">
+            <div class="section-head">
+                <div><h2>Öncelik Sıralı Talepler</h2><p>calculatePriorityScore() puanına göre canlı sıralanır</p></div>
+                <div class="seg" id="filters">
+                    <button class="on" data-f="ALL">Tümü</button>
+                    <button data-f="ACTIVE">Aktif</button>
+                    <button data-f="APPROVAL">Onay Bekleyen</button>
+                    <button data-f="RESOLVED">Tamamlanan</button>
+                </div>
+            </div>
+            <div class="legend">
+                <span><i style="background:#EF4444"></i>Acil / SLA / Kronik</span>
+                <span><i style="background:#F59E0B"></i>Maliyet onayı</span>
+                <span><i style="background:#3B82F6"></i>Aktif</span>
+                <span><i style="background:#10B981"></i>Tamamlandı</span>
+            </div>
+            <div id="tickets" class="tickets"><div class="empty">Yükleniyor…</div></div>
+        </section>
+
+        <aside class="col-side">
+            <section class="panel">
+                <h3>Depo Yedek Parça Stokları</h3>
+                <div id="stockList" class="stock-list"></div>
+            </section>
+            <section class="panel">
+                <h3>Teknisyen Performans Karnesi</h3>
+                <div id="techList" class="tech-list"></div>
+            </section>
+        </aside>
+    </div>
+</main>
+
+<!-- OOP konsol çekmecesi -->
+<button id="drawerFab" class="fab" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></svg>
+    Canlı OOP &amp; Pattern Akışı <span id="fabCount" class="fab-count hidden">0</span>
+</button>
+<aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+        <div><b>Canlı OOP &amp; Pattern Akışı</b><small>SupportTicket · Chain of Responsibility · Observer · SQL ticket_logs</small></div>
+        <button id="drawerClose" class="icon-btn" type="button" aria-label="Kapat">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+    </div>
+    <div id="console" class="console"></div>
+</aside>
+
+<!-- QR modal -->
+<div id="qrModal" class="modal hidden">
+    <div class="modal-box">
+        <button id="qrClose" class="icon-btn modal-x" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <h3>Telefonla Bağlan</h3>
+        <p>Aynı Wi-Fi ağındaki telefonunuzla QR kodu okutun.</p>
+        <img src="/api/qr" alt="QR kod" width="240" height="240">
+        <code id="qrUrl">-</code>
+    </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
