@@ -1,4 +1,4 @@
-# 🛠️ Kampüs Teknik Servis, Demirbaş & Arıza Takip Otomasyonu
+# 🛠️ Kampüs Teknik Servis, Demirbaş & Arıza Takip Otomasyonuu
 
 > **Nesne Yönelimli Programlama (OOP) Dönem Projesi** — Java 17, Kalıcı İlişkisel SQL (SQLite JDBC / MySQL Uyumlu), Gömülü HTTP Sunucusu (`0.0.0.0:8080`), Gerçek Zamanlı SSE (Server-Sent Events) ve Modern Mobil/Masaüstü Web Arayüzü.
 
