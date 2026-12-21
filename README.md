@@ -417,25 +417,6 @@ Telefon Bağlantı Adresi  : http://192.168.x.x:8080
 Teknik Ekip Panosu (PC)  : http://localhost:8080/dashboard
 ```
 
-### 🎯 Sunum İçin 2 Dakikalık Canlı Demo Adımları
-1. **QR ile Bağlantı:** Bilgisayarda `http://localhost:8080/dashboard` ekranını açın; üst bardaki **QR Kod** butonuna tıklayıp aynı Wi-Fi ağındaki telefonunuzla okutun.
-2. **Kronik Cihaz Künyesi & `+20` Öncelik:** Telefondan **`PRJ-B204`** cihaz kartına dokunun; kırmızı **"KRONİK ARIZA UYARISI"** bandının açıldığını gösterin. Hızlı etiketlerden *"Görüntü Gelmiyor"* seçip zorluk `4` ile talebi gönderin.
-3. **Sorumluluk Zinciri & Canlı Konsol:** Bilgisayar ekranında sağ alttaki **"Canlı OOP & Pattern Akışı"** çekmecesini açarak talebin `Triage -> JuniorTechHandler -> DatabaseAuditObserver` adımlarından geçip anında listeye düştüğünü gösterin.
-4. **1.000 TL+ Yedek Parça Maliyet Onayı:** Kart üzerindeki parça menüsünden **`Projeksiyon Lambası (2.400 TL)`** seçip **Parça Kullan**'a tıklayın. Kartın sarı şeritli **`Maliyet Onayı Bekliyor`** durumuna geçtiğini ve stok düşmediğini; ardından **Maliyeti Onayla** butonuna basınca (`SeniorTech` onayı) stoğun `3 -> 2` düştüğünü gösterin.
-5. **Canlı SLA İhlal Testi:** Karttaki **SLA Süresini Test Et** butonuna basarak sayacın kırmızı **`SLA SÜRESİ AŞILDI`** durumuna geçtiğini ve telefona anlık uyarı düştüğünü gösterin.
-6. **Çözüm & Yıldız Puanlama:** Bilgisayardan **Tamamlandı Yap** butonuna basın. Telefon ekranını hiç yenilemeden stepper'ın 4. adıma geçtiğini ve **Hizmeti Değerlendir** kartının açıldığını gösterin; telefondan `5 ★` verip gönderdiğiniz saniye bilgisayardaki **Teknisyen Performans Karnesi** ve **KPI Ortalama Puan** kartının canlı güncellendiğini doğrulayın.
 
 ---
 
-## 🖼️ 8. Ekran Görüntüleri
-
-> Ekran görüntüleri [`docs/screenshots/`](docs/screenshots/) dizininde tutulmaktadır.
-
-### 1. Mobil Ekran — QR Demirbaş Kimlik Kartı & Kronik Arıza Uyarısı (`/`)
-![Mobil Cihaz Künyesi ve Arıza Bildirim Formu](docs/screenshots/mobile-device-card.png)
-
-### 2. Mobil Ekran — 4 Aşamalı Canlı Stepper & Yıldız Değerlendirme (`/?code=ARZ-XXXX`)
-![Mobil Canlı Takip Stepper ve Hizmet Değerlendirme](docs/screenshots/mobile-live-stepper.png)
-
-### 3. Bilgisayar Ekranı — Teknik Ekip Kontrol Merkezi & Canlı OOP Konsolu (`/dashboard`)
-![Teknik Ekip Kontrol Merkezi](docs/screenshots/desktop-dashboard.png)
