@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampüs Teknik Servis — BT Hizmet Yönetimi</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+<div class="app-shell">
+    <!-- ==================== SOL SABİT MENÜ (SIDEBAR) ==================== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-brand">
+            <div class="sb-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+            </div>
+            <div class="sb-title">
+                <strong>Kampüs Teknik Servis</strong>
+                <span>BT Hizmet Yönetimi</span>
+            </div>
+        </div>
+
+        <nav class="sb-nav" id="sidebarNav" aria-label="Ana menü">
+            <div class="sb-section-label">OPERASYON</div>
+            <button type="button" class="sb-item active" data-view="overview">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Genel Bakış &amp; Grafikler</span>
+            </button>
+            <button type="button" class="sb-item" data-view="tickets">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+                <span>Arıza Talepleri</span>
+                <span class="sb-badge" id="navOpenBadge">0</span>
+            </button>
+
+            <div class="sb-section-label">ENVANTER &amp; EKİP</div>
+            <button type="button" class="sb-item" data-view="assets">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <span>Cihaz Envanteri</span>
+            </button>
+            <button type="button" class="sb-item" data-view="parts">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+                <span>Yedek Parça Deposu</span>
+            </button>
+            <button type="button" class="sb-item" data-view="technicians">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Teknisyen Karnesi</span>
+            </button>
+        </nav>
+
+        <div class="sb-footer">
+            <button type="button" class="sb-tool-btn" id="openLogsBtn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></svg>
+                <span>Sistem Günlüğü (OOP)</span>
+                <span class="sb-badge muted hidden" id="logBadge">0</span>
+            </button>
+
+            <div class="sb-qr-box">
+                <div class="sb-qr-head">
+                    <span>Mobil Destek Portalı</span>
+                    <button type="button" class="sb-link-btn" id="qrBtn">QR Göster</button>
+                </div>
+                <div class="sb-qr-url-row">
+                    <a id="mobileUrl" href="/" target="_blank" rel="noopener" title="Mobil portalı yeni sekmede aç">yükleniyor...</a>
+                    <button type="button" class="sb-copy-btn" id="copyBtn" title="Bağlantıyı kopyala" aria-label="Bağlantıyı kopyala">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== SAĞ ANA ALAN ==================== -->
+    <div class="main-wrap">
+        <!-- ÜST ARAÇ ÇUBUĞU (TOPBAR - 56px) -->
+        <header class="topbar">
+            <div class="tb-left">
+                <h1 id="pageTitle">Genel Bakış &amp; Grafikler</h1>
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="search" id="searchInput" placeholder="Talep kodu veya cihaz ara..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="tb-right">
+                <div class="filter-group" id="filters" role="group" aria-label="Durum filtresi">
+                    <button type="button" class="f-btn active" data-f="ALL">Tümü</button>
+                    <button type="button" class="f-btn" data-f="ACTIVE">Açık</button>
+                    <button type="button" class="f-btn" data-f="APPROVAL">Onay Bekleyen <span class="f-badge" id="filterApprovalBadge">0</span></button>
+                    <button type="button" class="f-btn" data-f="RESOLVED">Çözüldü</button>
+                </div>
+                <span id="sseBadge" class="net-badge off" title="Yerel ağ ve SSE akış durumu">
+                    <i class="dot"></i>
+                    <span id="sseLabel">Bağlanıyor</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- ANA İÇERİK ALANI -->
+        <main class="content">
+            <!-- 4 İNCE KPI KARTI -->
+            <section class="kpi-strip" aria-label="Özet göstergeler">
+                <article class="kpi-card">
+                    <div class="kpi-label">Açık Talepler</div>
+                    <div class="kpi-value-row">
+                        <strong id="kOpen">0</strong>
+                        <span class="kpi-sub" id="kOpenSub">Toplam 0 kayıt</span>
+                    </div>
+                </article>
+                <article class="kpi-card">
+                    <div class="kpi-label">SLA Riskli / Acil</div>
+                    <div class="kpi-value-row">
+                        <strong id="kUrgent" class="val-danger">0</strong>
+                        <span class="kpi-sub">Acil veya SLA aşımı</span>
+                    </div>
+                </article>
+                <article class="kpi-card">
+                    <div class="kpi-label">Maliyet Onayı Bekleyen</div>
+                    <div class="kpi-value-row">
+                        <strong id="kApproval" class="val-warning">0</strong>
+                        <span class="kpi-sub">1.000 TL+ Senior onayı</span>
+                    </div>
+                </article>
+                <article class="kpi-card">
+                    <div class="kpi-label">Teknisyen Ort. Puanı</div>
+                    <div class="kpi-value-row">
+                        <strong id="kRating">-</strong>
+                        <span class="kpi-sub" id="kRatingSub">Değerlendirme yok</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- GÖRÜNÜM 1: GENEL BAKIŞ & GRAFİKLER -->
+            <section class="view-pane" id="view-overview">
+                <div class="charts-grid">
+                    <article class="card chart-card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Durum &amp; Tür Dağılımı</h2>
+                                <p>Aktif ve çözülen taleplerin tür kırılımı</p>
+                            </div>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="chartStatusType"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="card chart-card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Cihaz Bazlı Arıza Yoğunluğu</h2>
+                                <p>Kronik arızalı cihazlar kırmızı ile vurgulanır</p>
+                            </div>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="chartAssetFaults"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="card chart-card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Teknisyen İş Yükü &amp; Puanı</h2>
+                                <p>Aktif görev sayısı ve 5 üzerinden ortalama puan</p>
+                            </div>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="chartTechLoad"></canvas>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Özet altında doğrudan erişilebilir canlı talep tablosu -->
+                <article class="card table-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Öncelik Sıralı Arıza Talepleri</h2>
+                            <p>Satıra tıklayarak sağ detay panelinde aksiyon alabilirsiniz</p>
+                        </div>
+                        <div class="head-meta">
+                            <span class="record-count" id="overviewTableCount">0 talep</span>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th style="width:118px">Talep Kodu</th>
+                                <th>Konu &amp; Cihaz</th>
+                                <th style="width:116px">Tür</th>
+                                <th style="width:94px">Öncelik</th>
+                                <th style="width:128px">SLA Süresi</th>
+                                <th style="width:168px">Teknisyen</th>
+                                <th style="width:146px">Durum</th>
+                            </tr>
+                            </thead>
+                            <tbody id="overviewTicketsBody">
+                            <tr><td colspan="7" class="empty-cell">Yükleniyor...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- GÖRÜNÜM 2: ARIZA TALEPLERİ (TAM TABLO) -->
+            <section class="view-pane hidden" id="view-tickets">
+                <article class="card table-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Tüm Arıza Talepleri</h2>
+                            <p>Öncelik skoru ve SLA aciliyetine göre canlı güncellenir</p>
+                        </div>
+                        <div class="head-meta">
+                            <span class="record-count" id="ticketsTableCount">0 talep</span>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th style="width:118px">Talep Kodu</th>
+                                <th>Konu &amp; Cihaz</th>
+                                <th style="width:116px">Tür</th>
+                                <th style="width:94px">Öncelik</th>
+                                <th style="width:128px">SLA Süresi</th>
+                                <th style="width:168px">Teknisyen</th>
+                                <th style="width:146px">Durum</th>
+                            </tr>
+                            </thead>
+                            <tbody id="ticketsBody">
+                            <tr><td colspan="7" class="empty-cell">Yükleniyor...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- GÖRÜNÜM 3: CİHAZ ENVANTERİ -->
+            <section class="view-pane hidden" id="view-assets">
+                <article class="card table-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Kampüs Cihaz Envanteri</h2>
+                            <p>QR kodlu demirbaş kayıtları, garanti ve kronik arıza takibi</p>
+                        </div>
+                        <div class="head-meta">
+                            <span class="record-count" id="assetsTableCount">0 cihaz</span>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th style="width:126px">Envanter Kodu</th>
+                                <th>Cihaz &amp; Teknik Özellikler</th>
+                                <th style="width:170px">Konum</th>
+                                <th style="width:140px">Garanti</th>
+                                <th style="width:120px">Geçmiş Arıza</th>
+                                <th style="width:110px">QR Künye</th>
+                            </tr>
+                            </thead>
+                            <tbody id="assetsBody">
+                            <tr><td colspan="6" class="empty-cell">Yükleniyor...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- GÖRÜNÜM 4: YEDEK PARÇA DEPOSU -->
+            <section class="view-pane hidden" id="view-parts">
+                <article class="card table-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Yedek Parça Deposu</h2>
+                            <p>1.000 TL ve üzeri parçalar JuniorTech kullanımında Senior onayı gerektirir</p>
+                        </div>
+                        <div class="head-meta">
+                            <span class="record-count" id="partsTableCount">0 parça</span>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th>Parça Adı</th>
+                                <th style="width:140px">Birim Fiyat</th>
+                                <th style="width:170px">Onay Politikası</th>
+                                <th style="width:120px">Stok Adedi</th>
+                                <th style="width:130px">Stok Durumu</th>
+                            </tr>
+                            </thead>
+                            <tbody id="partsBody">
+                            <tr><td colspan="5" class="empty-cell">Yükleniyor...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- GÖRÜNÜM 5: TEKNİSYEN KARNESİ -->
+            <section class="view-pane hidden" id="view-technicians">
+                <article class="card table-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Teknisyen Performans Karnesi</h2>
+                            <p>Chain of Responsibility yetki limitleri, aktif iş yükü ve kullanıcı puanları</p>
+                        </div>
+                        <div class="head-meta">
+                            <span class="record-count" id="techsTableCount">0 teknisyen</span>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th>Teknisyen</th>
+                                <th style="width:130px">Seviye</th>
+                                <th>Uzmanlık</th>
+                                <th style="width:120px">Zorluk Limiti</th>
+                                <th style="width:160px">Aktif İş Yükü</th>
+                                <th style="width:160px">Ortalama Puan</th>
+                            </tr>
+                            </thead>
+                            <tbody id="techsBody">
+                            <tr><td colspan="6" class="empty-cell">Yükleniyor...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- ==================== SAĞ DETAY ÇEKMECESİ (420px SLIDE-OVER) ==================== -->
+<div id="drawerBackdrop" class="backdrop hidden"></div>
+<aside id="ticketDrawer" class="slide-drawer" aria-hidden="true" aria-label="Talep detay paneli">
+    <div class="sd-head">
+        <div class="sd-head-left">
+            <span class="mono-code" id="dCode">-</span>
+            <span id="dStatusPill" class="pill pill-neutral">-</span>
+        </div>
+        <button type="button" id="drawerCloseBtn" class="icon-btn" aria-label="Kapat">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+    </div>
+
+    <div class="sd-body" id="drawerBody">
+        <!-- JS ile dinamik doldurulur -->
+    </div>
+</aside>
+
+<!-- ==================== SİSTEM GÜNLÜĞÜ (OOP) ÇEKMECESİ ==================== -->
+<aside id="logsDrawer" class="slide-drawer logs-drawer" aria-hidden="true" aria-label="Sistem Günlüğü">
+    <div class="sd-head">
+        <div>
+            <strong class="sd-title-sm">Sistem Günlüğü (OOP)</strong>
+            <div class="sd-sub-sm">Chain of Responsibility · Observer · SQL ticket_logs</div>
+        </div>
+        <button type="button" id="logsCloseBtn" class="icon-btn" aria-label="Kapat">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+    </div>
+    <div class="logs-body" id="console"></div>
+</aside>
+
+<!-- ==================== QR KOD MODALI ==================== -->
+<div id="qrModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="qrModalTitle">Mobil Portal Bağlantı QR Kodu</h3>
+            <button type="button" id="qrClose" class="icon-btn" aria-label="Kapat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <p id="qrModalDesc">Aynı yerel ağdaki telefondan QR kodu okutarak destek portalına bağlanın.</p>
+        <div class="qr-frame">
+            <img id="qrModalImg" src="/api/qr" alt="QR kod" width="220" height="220">
+        </div>
+        <code id="qrUrl">-</code>
+    </div>
+</div>
+
+<script src="/js/chart.umd.min.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# ==========================================================
+# Java & Maven Derleme Çıktıları
+# ==========================================================
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Not: Maven kurulu olmayan ortamlarda .\run.ps1 için lib/*.jar
+# dosyalarını repoya dahil etmek isterseniz aşağıdaki satırı açabilirsiniz:
+# !lib/*.jar
+
+# ==========================================================
+# Yerel Çalışma Zamanı Veritabanı & Geçici Kilit Dosyaları
+# ==========================================================
+data/*.sqlite
+data/*.db
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db-journal
+*.mv.db
+*.trace.db
+*.lock.db
+*.log
+
+# ==========================================================
+# IDE & Editör Yapılandırmaları
+# ==========================================================
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+*.ipr
+*.iws
+
+# ==========================================================
+# İşletim Sistemi Dosyaları
+# ==========================================================
+.DS_Store
+Thumbs.db
+desktop.ini
